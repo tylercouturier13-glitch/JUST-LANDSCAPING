@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Landscaping</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+      line-height: 1.5;
+      padding-bottom: 72px;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #1e7d32;
+      color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 72vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.42)),
+        url("https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 16px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.45);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.45);
+    }
+
+    .hero-badges {
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+
+    .hero-area {
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* BUTTONS */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 8px;
+      background: #43a047;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      min-width: 150px;
+      text-align: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      background: #2e7d32;
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: white;
+      color: #1e7d32;
+    }
+
+    .btn.secondary:hover,
+    .btn.secondary:focus {
+      background: #f0f0f0;
+    }
+
+    /* GENERAL */
+    section {
+      padding: 52px 16px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 14px;
+      color: #1e7d32;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 28px;
+      color: #555;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      color: #1e7d32;
+    }
+
+    /* WHY US */
+    .why-us {
+      background: #edf7ee;
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .check-item {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      font-weight: bold;
+    }
+
+    /* GALLERY */
+    .gallery {
+      background: #fff;
+    }
+
+    .slider-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+      background: white;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.35s ease;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .slide {
+      min-width: 100%;
+      position: relative;
+      background: #ddd;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+    }
+
+    .slide-label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(30, 125, 50, 0.92);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.55);
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .slider-btn.prev {
+      left: 12px;
+    }
+
+    .slider-btn.next {
+      right: 12px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c7c7c7;
+      border: none;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #1e7d32;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      background: #f8f8f8;
+    }
+
+    .review-card {
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    }
+
+    .stars {
+      color: #f4b400;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .review-name {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #1e7d32;
+    }
+
+    /* ABOUT */
+    .about {
+      background: white;
+    }
+
+    .about-box {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #f3f7f3;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    /* BOOKING */
+    .booking {
+      background: #edf7ee;
+    }
+
+    .form-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .helper-text {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #555;
+      text-align: center;
+    }
+
+    .success-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #e8f5e9;
+      color: #1b5e20;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: #1e7d32;
+      color: white;
+    }
+
+    .contact .section-title,
+    .contact .section-subtitle {
+      color: white;
+    }
+
+    .contact-links {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .contact-links a {
+      color: white;
+      font-weight: bold;
+      display: inline-block;
+      margin: 6px 10px;
+      text-decoration: underline;
+    }
+
+    /* POPUP */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.48);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 1999;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.94);
+      width: calc(100% - 28px);
+      max-width: 430px;
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .popup.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup h3 {
+      color: #1e7d32;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .popup p {
+      text-align: center;
+      margin-bottom: 14px;
+      color: #444;
+    }
+
+    .popup-close {
+      margin-top: 10px;
+      width: 100%;
+      background: #d9d9d9;
+      color: #222;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* STICKY MOBILE CTA */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #43a047;
+      color: white;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+      z-index: 1500;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.18);
+    }
+
+    .sticky-cta a {
+      color: white;
+      font-weight: bold;
+      font-size: 0.98rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .slide img {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .nav-wrap {
+        justify-content: center;
+      }
+
+      .brand {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: 66vh;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .grid-3,
+      .check-list {
+        grid-template-columns: 1fr;
+      }
+
+      .slide img {
+        height: 260px;
+      }
+
+      .slider-btn {
+        width: 42px;
+        height: 42px;
+      }
+
+      .sticky-cta {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-wrap">
+      <div class="brand">Just Landscaping</div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Brighton’s Trusted Lawn Care & Landscaping Team</h1>
+      <p>Fast, affordable, professional yard care with free quotes and reliable service.</p>
+
+      <div class="btn-row">
+        <a href="tel:8102229337" class="btn">📞 Call Now</a>
+        <a href="#booking" class="btn secondary">Book a Quote</a>
+      </div>
+
+      <div class="hero-badges">✔ Locally Owned &nbsp; ✔ Same Week Service &nbsp; ✔ 5-Star Quality</div>
+      <div class="hero-area">Serving Brighton, Howell, Hartland, and nearby areas</div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Complete lawn care and landscaping services to keep your property looking sharp all season long.</p>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Lawn Maintenance</h3>
+          <p>Regular mowing, edging, trimming, and cleanup for a clean, finished look.</p>
+        </div>
+        <div class="card">
+          <h3>Landscaping</h3>
+          <p>Fresh upgrades that improve curb appeal and make your yard stand out.</p>
+        </div>
+        <div class="card">
+          <h3>Mulching</h3>
+          <p>Professional mulch installation for a neat appearance and healthier beds.</p>
+        </div>
+        <div class="card">
+          <h3>Clean Ups</h3>
+          <p>Spring and fall cleanups to get your yard back in shape fast.</p>
+        </div>
+        <div class="card">
+          <h3>Weed Control</h3>
+          <p>Keep your lawn and landscape beds looking clean and well maintained.</p>
+        </div>
+        <div class="card">
+          <h3>Seeding</h3>
+          <p>Help build a thicker, greener lawn with overseeding and lawn repair.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-us">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <p class="section-subtitle">We focus on clean work, good communication, and dependable service that homeowners can count on.</p>
+
+      <div class="check-list">
+        <div class="check-item">✔ Locally Owned & Operated</div>
+        <div class="check-item">✔ Reliable Weekly Service</div>
+        <div class="check-item">✔ Affordable Pricing</div>
+        <div class="check-item">✔ Satisfaction-Focused Work</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <h2 class="section-title">Before & After</h2>
+      <p class="section-subtitle">Replace these sample images with your real job photos for the biggest sales boost.</p>
+
+      <div class="slider-shell">
+        <div class="slides" id="slides">
+          <div class="slide">
+            <span class="slide-label">Before</span>
+            <img src="https://via.placeholder.com/1200x700?text=Before+Photo+1" alt="Before landscaping photo 1">
+          </div>
+          <div class="slide">
+            <span class="slide-label">After</span>
+            <img src="https://via.placeholder.com/1200x700?text=After+Photo+1" alt="After landscaping photo 1">
+          </div>
+          <div class="slide">
+            <span class="slide-label">Before</span>
+            <img src="https://via.placeholder.com/1200x700?text=Before+Photo+2" alt="Before landscaping photo 2">
+          </div>
+          <div class="slide">
+            <span class="slide-label">After</span>
+            <img src="https://via.placeholder.com/1200x700?text=After+Photo+2" alt="After landscaping photo 2">
+          </div>
+        </div>
+
+        <button class="slider-btn prev" id="prevBtn" aria-label="Previous slide">❮</button>
+        <button class="slider-btn next" id="nextBtn" aria-label="Next slide">❯</button>
+      </div>
+
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <div class="container">
+      <h2 class="section-title">Customer Reviews</h2>
+      <p class="section-subtitle">These are sample reviews for layout. Replace them with real customer reviews when you have them.</p>
+
+      <div class="grid grid-3">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Amazing job. My yard looks cleaner and better than it ever has.”</p>
+          <div class="review-name">— Sarah M.</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Always on time, easy to work with, and the work quality is great.”</p>
+          <div class="review-name">— Mike T.</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Fair pricing, great communication, and the yard transformation looked awesome.”</p>
+          <div class="review-name">— John D.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <div class="about-box">
+        <p>
+          At <strong>Just Landscaping</strong>, we help homeowners keep their property looking clean, sharp, and well cared for.
+          From regular lawn service to larger yard cleanups and landscaping upgrades, we focus on dependable work, fair pricing,
+          and results that make your home stand out. Our goal is simple: make it easy for you to get a yard you’re proud of.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="booking">
+    <div class="container">
+      <h2 class="section-title">Book a Quote Request</h2>
+      <p class="section-subtitle">Choose a preferred date and send your contact details. We’ll reach out to confirm.</p>
+
+      <div class="form-wrap">
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="bookName">Your Name</label>
+            <input type="text" id="bookName" name="bookName" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="bookPhone">Phone Number</label>
+            <input type="tel" id="bookPhone" name="bookPhone" placeholder="Enter your phone number" required>
+          </div>
+
+          <div class="form-group">
+            <label for="bookDate">Preferred Date</label>
+            <input type="date" id="bookDate" name="bookDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="bookService">Service Needed</label>
+            <select id="bookService" name="bookService" required>
+              <option value="">Select a service</option>
+              <option>Lawn Maintenance</option>
+              <option>Landscaping</option>
+              <option>Mulching</option>
+              <option>Clean Up</option>
+              <option>Weed Control</option>
+              <option>Seeding</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookNotes">Project Notes</label>
+            <textarea id="bookNotes" name="bookNotes" placeholder="Tell us a little about the job"></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%;">Request Booking</button>
+        </form>
+
+        <div class="success-box" id="bookingSuccess"></div>
+        <p class="helper-text">This form currently shows a success message in the browser. It does not save submissions online by itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">Get Your Free Quote</h2>
+      <p class="section-subtitle">Call or text us for fast service.</p>
+
+      <div class="contact-links">
+        <a href="tel:8102229337">📞 810-222-9337</a>
+        <a href="sms:8102229337">💬 Text Us</a>
+      </div>
+
+      <div class="form-wrap">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" name="contactName" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactPhone">Phone Number</label>
+            <input type="tel" id="contactPhone" name="contactPhone" placeholder="Enter your phone number" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">What do you need help with?</label>
+            <textarea id="contactMessage" name="contactMessage" placeholder="Tell us what kind of work you need"></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%;">Request Free Quote</button>
+        </form>
+
+        <div class="success-box" id="contactSuccess"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Just Landscaping
+  </footer>
+
+  <div class="sticky-cta">
+    <a href="tel:8102229337">📞 Call Now</a>
+    <a href="sms:8102229337">💬 Text Us</a>
+  </div>
+
+  <div class="overlay" id="popupOverlay"></div>
+
+  <div class="popup" id="exitPopup" aria-hidden="true">
+    <h3>Wait! Get a Free Quote Today</h3>
+    <p>Before you go, enter your info and we’ll reach out as soon as possible.</p>
+
+    <form id="popupForm">
+      <div class="form-group">
+        <label for="popupName">Your Name</label>
+        <input type="text" id="popupName" name="popupName" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="popupPhone">Phone Number</label>
+        <input type="tel" id="popupPhone" name="popupPhone" placeholder="Enter your phone number" required>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%;">Send My Info</button>
+      <button type="button" class="btn popup-close" id="closePopupBtn">Close</button>
+    </form>
+
+    <div class="success-box" id="popupSuccess"></div>
+  </div>
+
+  <script>
+    // Slider
+    const slides = document.getElementById("slides");
+    const slideItems = Array.from(document.querySelectorAll(".slide"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsWrap = document.getElementById("dots");
+    let currentSlide = 0;
+
+    function renderDots() {
+      slideItems.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (index === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Go to slide " + (index + 1));
+        dot.addEventListener("click", () => {
+          goToSlide(index);
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateDots() {
+      const dots = document.querySelectorAll(".dot");
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentSlide);
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      slides.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+      updateDots();
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slideItems.length;
+      goToSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slideItems.length) % slideItems.length;
+      goToSlide(currentSlide);
+    }
+
+    prevBtn.addEventListener("click", prevSlide);
+    nextBtn.addEventListener("click", nextSlide);
+    renderDots();
+
+    // Touch swipe
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slides.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    slides.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].clientX;
+      const diff = touchEndX - touchStartX;
+
+      if (diff < -50) nextSlide();
+      if (diff > 50) prevSlide();
+    }, { passive: true });
+
+    // Set min date to today for booking
+    const dateInput = document.getElementById("bookDate");
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+    // Success helper
+    function showSuccess(el, message) {
+      el.textContent = message;
+      el.style.display = "block";
+    }
+
+    // Booking form
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingSuccess = document.getElementById("bookingSuccess");
+
+    bookingForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("bookName").value.trim();
+      const phone = document.getElementById("bookPhone").value.trim();
+      const date = document.getElementById("bookDate").value;
+      const service = document.getElementById("bookService").value;
+
+      showSuccess(
+        bookingSuccess,
+        `Thanks ${name}! Your ${service} request for ${date} was received. We’ll contact you at ${phone} to confirm.`
+      );
+
+      bookingForm.reset();
+    });
+
+    // Contact form
+    const contactForm = document.getElementById("contactForm");
+    const contactSuccess = document.getElementById("contactSuccess");
+
+    contactForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("contactName").value.trim();
+      const phone = document.getElementById("contactPhone").value.trim();
+
+      showSuccess(
+        contactSuccess,
+        `Thanks ${name}! Your quote request was sent. We’ll reach out at ${phone} soon.`
+      );
+
+      contactForm.reset();
+    });
+
+    // Popup
+    const popup = document.getElementById("exitPopup");
+    const popupOverlay = document.getElementById("popupOverlay");
+    const closePopupBtn = document.getElementById("closePopupBtn");
+    const popupForm = document.getElementById("popupForm");
+    const popupSuccess = document.getElementById("popupSuccess");
+    let popupShown = false;
+
+    function openPopup() {
+      popup.classList.add("show");
+      popupOverlay.classList.add("show");
+      popup.setAttribute("aria-hidden", "false");
+      popupShown = true;
+    }
+
+    function closePopup() {
+      popup.classList.remove("show");
+      popupOverlay.classList.remove("show");
+      popup.setAttribute("aria-hidden", "true");
+    }
+
+    closePopupBtn.addEventListener("click", closePopup);
+    popupOverlay.addEventListener("click", closePopup);
+
+    // Timed popup
+    setTimeout(() => {
+      if (!popupShown) openPopup();
+    }, 9000);
+
+    // Exit intent for desktop only
+    document.addEventListener("mouseout", function(e) {
+      if (window.innerWidth > 768 && !popupShown && e.clientY <= 5) {
+        openPopup();
+      }
+    });
+
+    popupForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("popupName").value.trim();
+      const phone = document.getElementById("popupPhone").value.trim();
+
+      popupForm.style.display = "none";
+      showSuccess(
+        popupSuccess,
+        `Thanks ${name}! We’ll reach out at ${phone} as soon as possible.`
+      );
+    });
+  </script>
+</body>
+</html>
